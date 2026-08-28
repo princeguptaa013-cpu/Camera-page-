@@ -1,0 +1,33 @@
+<!DOCTYPE html>  <html lang="hi">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Camera Permission</title>  
+</head>  
+<body>  
+  <h2>📷 Camera Access</h2>  
+  <p>Camera kholne ke liye neeche button dabayein.</p>  <button id="allow">Allow Camera</button>
+
+<br><br>
+<video id="camera" autoplay playsinline width="320"></video>
+
+  <p id="status"></p>    <script>  
+    const button = document.getElementById("allow");  
+    const video = document.getElementById("camera");  
+    const status = document.getElementById("status");  
+  
+    button.onclick = async () => {  
+      try {  
+        const stream = await navigator.mediaDevices.getUserMedia({  
+          video: true,  
+          audio: false  
+        });  
+  
+        video.srcObject = stream;  
+        status.textContent = "✅ Camera permission mil gayi.";  
+      } catch (error) {  
+        status.textContent = "❌ Camera permission nahi mili.";  
+      }  
+    };  
+  </script>  </body>  
+</html> 
